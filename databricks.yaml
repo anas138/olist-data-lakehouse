@@ -1,0 +1,12 @@
+bundle:
+  name: olist_data_lakehouse
+
+include:
+  - resources/*.yaml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-ddcb60c0-0c3d.cloud.databricks.com

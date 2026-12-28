@@ -1,0 +1,14 @@
+resources:
+  jobs:
+    olist_data_silver_job:
+      name: olist_data_silver_job
+      tasks:
+        - task_key: transform_silver
+          spark_python_task:
+            python_file: ../main.py
+            parameters: ["silver"]
+          environment_key: default
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"

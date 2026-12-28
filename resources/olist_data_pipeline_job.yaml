@@ -1,0 +1,20 @@
+resources:
+  jobs:
+    olist_data_pipeline_job:
+      name: olist_data_pipeline_job
+      tasks:
+        - task_key: bronze
+          run_job_task:
+            job_id: ${resources.jobs.olist_data_bronz_job.id}
+
+        - task_key: silver
+          depends_on:
+            - task_key: bronze
+          run_job_task:
+            job_id: ${resources.jobs.olist_data_silver_job.id}
+
+        - task_key: gold
+          depends_on:
+            - task_key: silver
+          run_job_task:
+            job_id: ${resources.jobs.olist_data_gold_job.id}
